@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphQL Profile</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-text">Fetching your data...</div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="login-logo-icon">{ }</div>
+                <div class="login-logo-text">GraphQL Profile</div>
+            </div>
+            <h1 class="login-title">Sign in</h1>
+            <p class="login-subtitle">Access your school profile and statistics</p>
+
+            <div class="domain-config">
+                <div class="domain-config-label">School Domain</div>
+                <input type="text" class="form-input" id="domain-input" placeholder="platform.zone01.gr"
+                    style="margin-top:0.3rem" value="platform.zone01.gr">
+                <div class="domain-hint">Without https:// — e.g. platform.zone01.gr</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="identifier">Username or Email</label>
+                <input type="text" class="form-input" id="identifier" placeholder="john.doe" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" class="form-input" id="password" placeholder="••••••••"
+                    autocomplete="current-password">
+            </div>
+
+            <button class="btn-primary" id="login-btn" onclick="login()">Sign In →</button>
+            <div class="error-msg" id="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profile-page">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="nav-dot"></div>
+                <span>{ } GraphQL Profile</span>
+            </div>
+            <button class="btn-logout" onclick="logout()">Log out</button>
+        </nav>
+
+        <div class="main">
+
+            <!-- Hero -->
+            <div class="hero">
+                <div class="avatar" id="avatar-initials">?</div>
+                <div class="hero-info">
+                    <h1 id="user-name">Loading...</h1>
+                    <div class="hero-meta">
+                        <span>🎓 <span id="user-campus">—</span></span>
+                        <span>📅 Joined <span id="user-joined">—</span></span>
+                        <span>👤 <span id="user-login">—</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total XP</div>
+                    <div class="stat-value" id="stat-xp">—</div>
+                    <div class="stat-sub" id="stat-xp-sub">loading...</div>
+                    <div class="stat-accent-bar" style="background:linear-gradient(90deg,#7c3aed,#06b6d4)"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Audit Ratio</div>
+                    <div class="stat-value" id="stat-audit">—</div>
+                    <div class="stat-sub" id="stat-audit-sub">up / down</div>
+                    <div class="stat-accent-bar" style="background:linear-gradient(90deg,#f59e0b,#10b981)"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Projects Done</div>
+                    <div class="stat-value" id="stat-projects">—</div>
+                    <div class="stat-sub">completed</div>
+                    <div class="stat-accent-bar" style="background:linear-gradient(90deg,#10b981,#06b6d4)"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pass Rate</div>
+                    <div class="stat-value" id="stat-pass-rate">—</div>
+                    <div class="stat-sub">of graded attempts</div>
+                    <div class="stat-accent-bar" style="background:linear-gradient(90deg,#06b6d4,#7c3aed)"></div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-title">Statistics</span>
+                    <div class="section-line"></div>
+                    <span class="section-tag">SVG Charts</span>
+                </div>
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <div class="chart-title">XP Per Month + Cumulative Growth</div>
+                        <svg id="xp-chart" width="100%" height="200" viewBox="0 0 500 200"
+                            style="overflow:visible"></svg>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Pass / Fail Ratio</div>
+                        <svg id="ratio-chart" width="100%" height="200" viewBox="0 0 500 200"></svg>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Level Progress</div>
+                        <svg id="level-chart" width="100%" height="260" viewBox="0 0 400 260"></svg>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Audit — Done vs Received</div>
+                        <svg id="audit-bars-chart" width="100%" height="260" viewBox="0 0 640 260"
+                            style="overflow:visible"></svg>
+                    </div>
+                    <div class="chart-card" style="grid-column:1/-1">
+                        <div class="chart-title">XP by Project (Top 10)</div>
+                        <svg id="project-chart" width="100%" height="220" viewBox="0 0 1000 220"
+                            style="overflow:visible"></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-title">Skills Distribution</span>
+                    <div class="section-line"></div>
+                    <span class="section-tag">Radar + Bars</span>
+                </div>
+                <div class="chart-card">
+                    <div class="skills-grid" id="skills-grid">
+                        <div style="color:var(--muted);font-size:0.8rem">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-title">Recent Activity</span>
+                    <div class="section-line"></div>
+                </div>
+                <div class="chart-card">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Grade</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-tbody">
+                            <tr>
+                                <td colspan="5" style="color:var(--muted)">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div><!-- /main -->
+    </div><!-- /profile-page -->
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
